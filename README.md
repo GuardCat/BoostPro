@@ -4,11 +4,10 @@
 
 ## Что внутри
 
-- `AGENTS.md` — правила работы в репозитории (без системных установок, Python через `uv`, секреты в `.env`).
+- `AGENTS.md` — правила работы в репозитории (без системных установок, Python через `uv`, секреты в `.env`, git-правила).
 - `README.md` — этот файл: краткий перечень содержимого проекта.
 - `.gitignore` — исключения: `.venv/`, `.env`, кэши Python, файлы ОС и редакторов.
-
-*(Разделы появятся по мере добавления материалов и кода.)*
+- `.env` — локальные секреты (не в репозитории): `UNO_API_KEY` и переменные для запуска.
 
 ## Окружение
 
@@ -18,4 +17,27 @@ uv sync            # зависимости из pyproject.toml
 uv run python ...  # запуск без активации окружения
 ```
 
-Секреты и настройки — в `.env` (в репозиторий не коммитится).
+## UNO — облако (сайты и серверы)
+
+Ключ хранится в `.env` как `UNO_API_KEY` (файл в `.gitignore`, права `600`).
+Базовый URL API: `https://console.uno.place`, заголовок `Authorization: Bearer $UNO_API_KEY`.
+
+**Сервер для курса (создан, бесплатный план до 29.01.2027):**
+
+| Параметр | Значение |
+|---|---|
+| Имя / ID | `boostpro` / `79649` |
+| ОС | Ubuntu 24.04 + Docker |
+| Ресурсы | 1 GB RAM, 1 vCPU, 10 GB диск |
+| SSH | `uno@boostpro-mjmngp23cs.app.uno4.dev`, порт `30010` |
+| Адрес сайта | `https://boostpro-mjmngp23cs.app.uno4.dev` (после открытия порта 80) |
+
+Команды на сервере — через API, без SSH-пароля:
+
+```bash
+curl -s -X POST https://console.uno.place/api/v1/boxes/79649/run \
+  -H "Authorization: Bearer $UNO_API_KEY" -H "Content-Type: application/json" \
+  -d '{"cmd":"docker ps","timeout_s":300,"wait_s":60}'
+```
+
+Справочник для агентов: `https://console.uno.place/llms.txt`.
