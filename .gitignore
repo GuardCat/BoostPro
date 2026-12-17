@@ -15,6 +15,9 @@ __pycache__/
 *.pem
 *.key
 
+# Внутренняя память агентов (локально, вне git)
+.memory/
+
 # OS / редакторы
 .DS_Store
 Thumbs.db
