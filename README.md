@@ -17,8 +17,10 @@
   `what-to-do.md` — план занятия и задания 1–7; `skills/new-vps-setup` — скилл базовой
   защиты VPS (диагностика, UFW, Fail2ban); `skills/server-runtime` — скилл установки Hermes
   на VPS и службы 24/7; `tools/telegram_access.py` — резервный доступ к `my.telegram.org`
-  через `hosts`. Скилл `new-vps-setup` установлен в opencode
-  (`~/.config/opencode/skills/new-vps-setup`, вне репозитория).
+  через `hosts`.
+- `.opencode/skills/new-vps-setup/` — скилл `new-vps-setup`, установленный для opencode
+  **только в этом проекте** (копия из материалов ВШ 1; глобально скиллы обучения не ставим —
+  см. `AGENTS.md`, правило 7).
 
 ## Окружение
 
