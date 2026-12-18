@@ -11,6 +11,8 @@
 - `.memory/` — внутренняя память проекта: факты, журнал работ, шпаргалка по серверу
   (`infra/uno-server.md`). **Вне git**, локальная; правила ведения — в `.memory/README.md`
   и в `AGENTS.md`.
+- `scripts/ssh-boostpro.sh` — подключение к серверу: будит его через API (он засыпает после
+  ~10 минут простоя) и открывает `ssh`; параметры хоста берёт из API, ключ — из `.env`.
 
 ## Окружение
 
@@ -42,5 +44,20 @@ curl -s -X POST https://console.uno.place/api/v1/boxes/79649/run \
   -H "Authorization: Bearer $UNO_API_KEY" -H "Content-Type: application/json" \
   -d '{"cmd":"docker ps","timeout_s":300,"wait_s":60}'
 ```
+
+### SSH к серверу
+
+Сервер засыпает после ~10 минут простоя, и спящий ящик SSH сам не будит
+(будет `Connection timed out`). Поэтому подключаемся через скрипт — он сначала
+будит сервер, потом открывает сессию:
+
+```bash
+./scripts/ssh-boostpro.sh                 # интерактивная сессия
+./scripts/ssh-boostpro.sh 'docker ps'     # выполнить команду и выйти
+```
+
+Вручную то же самое: `ssh -p 30010 uno@boostpro-mjmngp23cs.app.uno4.dev`
+(предварительно разбудив сервер run-командой выше; у сервера включён `bot_protected`,
+поэтому в API-запросе нужен `"human_confirmed": true`).
 
 Справочник для агентов: `https://console.uno.place/llms.txt`.
