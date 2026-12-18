@@ -42,22 +42,42 @@ uv run python ...  # запуск без активации окружения
 ```bash
 curl -s -X POST https://console.uno.place/api/v1/boxes/79649/run \
   -H "Authorization: Bearer $UNO_API_KEY" -H "Content-Type: application/json" \
-  -d '{"cmd":"docker ps","timeout_s":300,"wait_s":60}'
+  -d '{"cmd":"docker ps","timeout_s":300,"wait_s":60,"human_confirmed":true}'
 ```
+
+`human_confirmed: true` обязателен: у сервера включён `bot_protected`, без флага API отвечает
+`BOT_PROTECTED_CONFIRMATION_REQUIRED`. Запускать что-то на сервере — только с согласия владельца.
+
+### Включить и держать включённым
+
+Два разных эндпоинта, разница принципиальная:
+
+| Запрос | Что делает |
+|---|---|
+| `POST /api/v1/boxes/79649/run` | будит ящик **только на время команды** — порт `30010` после неё закрывается через секунды |
+| `POST /api/v1/boxes/79649/wake` | включает сервер и держит его живым весь idle-таймаут (600 с), возвращает `{"status":"running"}` и бюджет |
+
+```bash
+curl -s -X POST https://console.uno.place/api/v1/boxes/79649/wake \
+  -H "Authorization: Bearer $UNO_API_KEY" -H "Content-Type: application/json" -d '{}'
+```
+
+Дальше он сам засыпает через 10 минут без активности — отдельно гасить не нужно.
+Настройка `always_on` (круглосуточно) через API не переключается: `PATCH /boxes/79649`
+её молча игнорирует и возвращает `always_on: false`, это свойство задаётся при создании сервера.
+Бюджет плана (на 18.12.2026): ~1794 RAM-часов из 1800, хватает на 1.8 GB круглосуточно.
 
 ### SSH к серверу
 
-Сервер засыпает после ~10 минут простоя, и спящий ящик SSH сам не будит
-(будет `Connection timed out`). Поэтому подключаемся через скрипт — он сначала
-будит сервер, потом открывает сессию:
+Спящий ящик SSH сам не будит (будет `Connection timed out`), поэтому подключаемся через скрипт —
+он сначала делает `POST /wake`, потом открывает сессию:
 
 ```bash
 ./scripts/ssh-boostpro.sh                 # интерактивная сессия
 ./scripts/ssh-boostpro.sh 'docker ps'     # выполнить команду и выйти
 ```
 
-Вручную то же самое: `ssh -p 30010 uno@boostpro-mjmngp23cs.app.uno4.dev`
-(предварительно разбудив сервер run-командой выше; у сервера включён `bot_protected`,
-поэтому в API-запросе нужен `"human_confirmed": true`).
+Вручную то же самое: разбудить запросом `/wake` выше, затем
+`ssh -p 30010 uno@boostpro-mjmngp23cs.app.uno4.dev`.
 
 Справочник для агентов: `https://console.uno.place/llms.txt`.

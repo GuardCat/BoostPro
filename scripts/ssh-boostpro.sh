@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Подключение к учебному серверу boostpro (UNO).
 #
-# Сервер засыпает после ~10 минут простоя и сам по SSH не просыпается, поэтому
-# скрипт сначала будит его run-командой через API, затем открывает ssh.
+# Сервер засыпает через 10 минут простоя и сам по SSH не просыпается, поэтому
+# скрипт сначала будит его (POST /boxes/{id}/wake), затем открывает ssh.
 #
 # Использование:
 #   ./scripts/ssh-boostpro.sh                  # интерактивная сессия
@@ -34,11 +34,12 @@ read -r SSH_USER SSH_PORT SSH_HOST < <(
     python3 -c 'import sys, json; d = json.load(sys.stdin); print(d["ssh_user"], d["ssh_port"], d["ssh_host"])'
 )
 
-# У сервера включён bot_protected: без human_confirmed API откажет.
+# POST /wake поднимает ящик на весь idle-таймаут (600 с), а POST /run — только
+# на время команды: после /run порт 30010 закрывается через считанные секунды.
 wake() {
-  curl -sf -o /dev/null -X POST "$API/boxes/$BOX_ID/run" \
+  curl -sf -o /dev/null -X POST "$API/boxes/$BOX_ID/wake" \
     -H "Authorization: Bearer $UNO_API_KEY" -H "Content-Type: application/json" \
-    -d '{"cmd":"true","timeout_s":30,"wait_s":30,"human_confirmed":true}' || true
+    -d '{}' || true
 }
 
 if ! nc -z -w 3 "$SSH_HOST" "$SSH_PORT" 2>/dev/null; then
