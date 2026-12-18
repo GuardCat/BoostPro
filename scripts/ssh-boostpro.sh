@@ -48,7 +48,8 @@ if ! nc -z -w 3 "$SSH_HOST" "$SSH_PORT" 2>/dev/null; then
 fi
 
 for attempt in 1 2 3 4 5; do
-  if ssh -o ConnectTimeout=15 -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "$@"; then
+  if ssh -o ConnectTimeout=15 -o ServerAliveInterval=30 -o ServerAliveCountMax=4 \
+    -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "$@"; then
     exit 0
   fi
   echo "Попытка ${attempt} не удалась — бужу ещё раз…" >&2
