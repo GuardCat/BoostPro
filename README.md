@@ -22,6 +22,19 @@
   **только в этом проекте** (копия из материалов ВШ 1; глобально скиллы обучения не ставим —
   см. `AGENTS.md`, правило 7).
 
+## Что развёрнуто на сервере (ВШ 1)
+
+| Что | Где |
+|---|---|
+| Hermes Agent v1.0.7 (git-установка) | `/home/hermes/.hermes/hermes-agent`, пользователь `hermes` |
+| Модель | провайдер plusvibe (`https://plusvibeapi.ru/v1`), `deepseek-v4.1-flash-1214` |
+| Рабочая папка ассистента | `/home/hermes/BOOST/projects/assistant` (`results/`, `drafts/`, `README.md`) |
+| Telegram-шлюз | бот **@SafeWeb_bot**, служба `hermes-gateway` (systemd, `enabled`), владелец — только `435522875` |
+| Логи Hermes | `/home/hermes/.hermes/logs/` (`agent.log`, `gateway.log`) |
+
+Секреты (`PLUSVIBE_API_KEY`, `TELEGRAM_BOT_TOKEN`) — только в `/home/hermes/.hermes/.env`
+(права `600`), не в репозитории. Подробности и грабли — в `.memory/` (вне git).
+
 ## Окружение
 
 ```bash
