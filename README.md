@@ -13,6 +13,12 @@
   и в `AGENTS.md`.
 - `scripts/ssh-boostpro.sh` — подключение к серверу: будит его через API (он засыпает после
   ~10 минут простоя) и открывает `ssh`; параметры хоста берёт из API, ключ — из `.env`.
+- `1-server-and-agent/` — материалы Воркшопа 1 «Сервер и агент» (исходники школы, не правим):
+  `what-to-do.md` — план занятия и задания 1–7; `skills/new-vps-setup` — скилл базовой
+  защиты VPS (диагностика, UFW, Fail2ban); `skills/server-runtime` — скилл установки Hermes
+  на VPS и службы 24/7; `tools/telegram_access.py` — резервный доступ к `my.telegram.org`
+  через `hosts`. Скилл `new-vps-setup` установлен в opencode
+  (`~/.config/opencode/skills/new-vps-setup`, вне репозитория).
 
 ## Окружение
 
