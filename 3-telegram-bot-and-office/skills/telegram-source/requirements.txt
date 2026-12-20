@@ -1,0 +1,2 @@
+Telethon==1.45.0
+python-telegram-bot>=21.0,<23.0

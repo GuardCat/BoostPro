@@ -24,6 +24,10 @@
   `metrics`, `research`, `voice-input`, `pc-link`, `brief-schedule-interview`);
   `data/` — учебные данные (`metrics.csv`, `inbox-sample/`, `calendar-sample.ics`,
   `unsafe-message.txt`).
+- `3-telegram-bot-and-office/` — материалы Воркшопа 3 «Telegram-бот и офис» (исходники школы,
+  не правим): `what-to-do.md` — план занятия и задания 1–6; `skills/` — учебные скиллы
+  (`task`, `office`, `telegram-source`, `cron-board-interview`); `data/` — учебная переписка
+  (`team-chat.md`, `team-chat.json`).
 - `.opencode/skills/new-vps-setup/` — скилл `new-vps-setup`, установленный для opencode
   **только в этом проекте** (копия из материалов ВШ 1; глобально скиллы обучения не ставим —
   см. `AGENTS.md`, правило 7).
