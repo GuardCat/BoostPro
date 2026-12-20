@@ -18,6 +18,12 @@
   защиты VPS (диагностика, UFW, Fail2ban); `skills/server-runtime` — скилл установки Hermes
   на VPS и службы 24/7; `tools/telegram_access.py` — резервный доступ к `my.telegram.org`
   через `hosts`.
+- `2-personal-agent/` — материалы Воркшопа 2 «Свой Джарвис» (исходники школы, не правим):
+  `what-to-do.md` — план занятия и задания 1–8; `prompts/` — памятки (`assistant-rules.md`,
+  `about-me-interview.md`, `my-task.md`); `skills/` — учебные скиллы (`mail`, `calendar`,
+  `metrics`, `research`, `voice-input`, `pc-link`, `brief-schedule-interview`);
+  `data/` — учебные данные (`metrics.csv`, `inbox-sample/`, `calendar-sample.ics`,
+  `unsafe-message.txt`).
 - `.opencode/skills/new-vps-setup/` — скилл `new-vps-setup`, установленный для opencode
   **только в этом проекте** (копия из материалов ВШ 1; глобально скиллы обучения не ставим —
   см. `AGENTS.md`, правило 7).
@@ -53,7 +59,7 @@ uv run python ...  # запуск без активации окружения
 | Параметр | Значение |
 |---|---|
 | Имя / ID | `boostpro` / `79649` |
-| ОС | Ubuntu 24.04 + Docker |
+| ОС | Ubuntu 24.04 (Docker отключён и убран из автозапуска — освободили ~50 МБ RAM) |
 | Ресурсы | 1 GB RAM, 1 vCPU, 10 GB диск |
 | SSH | `uno@boostpro-mjmngp23cs.app.uno4.dev`, порт `30010` |
 | Адрес сайта | `https://boostpro-mjmngp23cs.app.uno4.dev` (после открытия порта 80) |

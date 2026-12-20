@@ -1,0 +1,9 @@
+{
+  "name": "pro-calendar-skill",
+  "private": true,
+  "type": "module",
+  "description": "Календарь только на чтение для агента: ссылка iCal (Google), CalDAV (Яндекс) или файл .ics",
+  "dependencies": {
+    "node-ical": "0.27.3"
+  }
+}
